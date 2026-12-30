@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎂 Happy Birthday! 🎉</title>
+    <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&display=swap)" rel="stylesheet">
+    <style>
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+body {
+    font-family: 'Poppins', sans-serif;
+
+    /* Your custom background image */
+    background: url("IMG-20260319-WA0004.jpg");  /* change this path */
+
+    background-size: cover;       /* fills screen */
+    background-position: center;  /* center image */
+    background-repeat: no-repeat;
+    background-attachment: fixed; /* optional smooth scroll */
+
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+        /* Floating balloons animation */
+        .balloons {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .balloon {
+            position: absolute;
+            bottom: -150px;
+            width: 50px;
+            height: 65px;
+            border-radius: 50% 50% 50% 50%;
+            animation: float 8s ease-in infinite;
+            opacity: 0.8;
+        }
+
+        .balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 30px;
+            background: rgba(255,255,255,0.5);
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+            100% { transform: translateY(-120vh) rotate(20deg); opacity: 0; }
+        }
+
+        .balloon:nth-child(1) { left: 10%; background: #ff6b6b; animation-delay: 0s; }
+        .balloon:nth-child(2) { left: 25%; background: #4ecdc4; animation-delay: 1.5s; }
+        .balloon:nth-child(3) { left: 40%; background: #ffe66d; animation-delay: 3s; }
+        .balloon:nth-child(4) { left: 55%; background: #ff8a5b; animation-delay: 0.5s; }
+        .balloon:nth-child(5) { left: 70%; background: #a8e6cf; animation-delay: 2s; }
+        .balloon:nth-child(6) { left: 85%; background: #fdcb6e; animation-delay: 4s; }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            top: -10px;
+            animation: confetti-fall 5s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes confetti-fall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+        /* Main content */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            color: white;
+        }
+
+        .hero h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 4rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            animation: bounce 1s ease infinite;
+            margin-bottom: 10px;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .hero .name {
+            font-size: 3rem;
+            font-family: 'Pacifico', cursive;
+            color: #ffe66d;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.95;
+        }
+
+        /* Section Titles */
+        .section-title {
+            font-family: 'Pacifico', cursive;
+            font-size: 2.5rem;
+            color: white;
+            text-align: center;
+            margin: 50px 0 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        /* Photo Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            padding: 20px;
+        }
+        .photo-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .photo-card:hover {
+            transform: translateY(-10px) rotate(2deg);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+        }
+        .photo-card img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+        }
+
+        .photo-card .caption {
+            padding: 10px;
+            text-align: center;
+            font-weight: 600;
+            color: #764ba2;
+        }
+
+        /* Wishes Section */
+        .wishes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            padding: 20px;
+        }
+
+        .wish-card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .wish-card:hover {
+            transform: scale(1.05);
+        }
+
+        .wish-card .emoji {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .wish-card h3 {
+            color: #764ba2;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .wish-card p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        /* Cakes & Sweets Section */
+        .treats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            padding: 20px;
+        }
+
+        .treat-card {
+            background: linear-gradient(145deg, #fff 0%, #ffecd2 100%);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease;
+            text-align: center;
+        }
+
+        .treat-card:hover {
+            transform: rotate(-3deg) scale(1.05);
+        }
+
+        .treat-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .treat-card .treat-name {
+            padding: 20px;
+            font-weight: 600;
+            color: #e17055;
+            font-size: 1.2rem;
+        }
+
+        /* Birthday Message */
+        .birthday-message {
+            background: rgba(255,255,255,0.95);
+            border-radius: 30px;
+            padding: 50px;
+            margin: 50px 20px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+        }
+
+        .birthday-message h2 {
+            font-family: 'Pacifico', cursive;
+            font-size: 2.5rem;
+            color: #764ba2;
+            margin-bottom: 20px;
+        }
+
+        .birthday-message p {
+            font-size: 1.2rem;
+            color: #555;
+            line-height: 1.8;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .signature {
+            margin-top: 30px;
+            font-family: 'Pacifico', cursive;
+            font-size: 1.8rem;
+            color: #f093fb;
+        }
+
+        /* Cake Animation */
+        .cake-container {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .cake {
+            font-size: 8rem;
+            animation: wiggle 1s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: white;
+            font-size: 1.1rem;
+        }
+
+        footer span {
+            animation: pulse 1.5s ease infinite;
+            display: inline-block;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero .name { font-size: 2rem; }
+            .section-title { font-size: 2rem; }
+            .birthday-message { padding: 30px 20px; }
+            .birthday-message h2 { font-size: 1.8rem; }
+        }
+        .hero h1 {
+    color: #ffffff;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.7);
+}
+.hero .name {
+    color: #ffd700; /* gold */
+    text-shadow: 0 3px 8px rgba(0,0,0,0.6);
+}
+.section-title {
+    color: #fff;
+    text-shadow: 0 3px 10px rgba(0,0,0,0.7);
+}
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.35); /* adjust 0.3–0.5 */
+    z-index: -1;
+}
+    </style>
+</head>
+<body>
+    
+    
+    
+
+    <!-- Floating Balloons -->
+    <div class="balloons">
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+    </div>
+
+    <!-- Confetti -->
+    <script>
+        for (let i = 0; i < 50; i++) {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.animationDelay = Math.random() * 5 + 's';
+            confetti.style.backgroundColor = ['#ff6b6b', '#4ecdc4', '#ffe66d', '#ff8a5b', '#a8e6cf', '#fdcb6e', '#f093fb'][Math.floor(Math.random() * 7)];
+            confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+            document.body.appendChild(confetti);
+        }
+    </script>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>🎉 Happy Birthday! 🎉</h1>
+            <p class="name">✨ Joy ✨</p>
+            <p>Wishing you a day filled with love, laughter, and all the happiness your heart can hold!</p>
+        </section>
+
+        <!-- Photo Gallery -->
+        <h2 class="section-title">📸 Precious Memories 📸</h2>
+        <div class="gallery">
+
+            <div class="photo-card">
+                <img src="IMG-20251114-WA0001.jpg" alt="Memory 2">
+                <div class="caption">Tiny hands 💫</div>
+            </div>
+            <div class="photo-card">
+                <img src="orange.jpg" alt="Memory 2">
+                <div class="caption">The beginning of a beautiful story 👣</div>
+            </div>
+            <div class="photo-card">
+                <img src="p3.jpg" alt="Memory 2">
+                <div class="caption">Cuteness overloaded since day by day</div>
+            </div>
+            <div class="photo-card">
+                <img src="p2.jpg" alt="Memory 2">
+                <div class="caption">Unforgettable moments in every smile and embrace</div>
+            </div>
+            <div class="photo-card">
+                <img src="re.jpg" alt="Memory 3">
+                <div class="caption">Timeless beauty from little girl to forever love</div>
+            </div>
+                <div class="photo-card">
+                <img src="IMG-20251114-WA0007.jpg" alt="Memory 2">
+                <div class="caption">Childhood joys to adult adventures</div>
+            </div>
+                        <div class="photo-card">
+                <img src="IMG-20251114-WA0004.jpg" alt="Memory 2">
+                <div class="caption">Growing up, glowing up 🌸</div>
+            </div>
+
+            <div class="photo-card">
+                <img src="4be4f77e02f04c3b8d8faceb0dfa775b.jpg" alt="Memory 4">
+                <div class="caption">Smiles that steal hearts across years 🎊</div>
+            </div>
+            <div class="photo-card">
+                <img src="IMG_20251118_183227_944.jpg" alt="Memory 3">
+                <div class="caption">Smiles that never fade 😊</div>
+            </div>
+            <div class="photo-card">
+                <img src="IMG-20260314-WA0001.jpg" alt="Memory 2">
+                <div class="caption">Eyes down, heart full 💓</div>
+            </div>
+            <div class="photo-card">
+                <img src="IMG-20260319-WA0001.jpg" alt="Memory 2">
+                <div class="caption">Keep smiling, always 😊</div>
+            </div>
+            <div class="photo-card">
+                <img src="l3.jpg" alt="Memory 3">
+                <div class="caption">Blushing… for no reason 🙈💕</div>
+            </div>
+                <div class="photo-card">
+                <img src="IMG-20260105-WA0004.jpg" alt="Memory 2">
+                <div class="caption">Walking like a queen 💃</div>
+            </div>
+                <div class="photo-card">
+                <img src="blue.jpeg" alt="Memory 2">
+                <div class="caption">Beauty that doesn’t need to shout🦚</div>
+            </div>
+                <div class="photo-card">
+                <img src="pinks.jpg" alt="Memory 2">
+                <div class="caption">Elegance is an attitude… and a saree 👑</div>
+            </div>
+        </div>
+        
+
+        <!-- Wishes Section -->
+        <h2 class="section-title">💌 Birthday Wishes 💌</h2>
+        <div class="wishes">
+            <div class="wish-card">
+                <div class="emoji">🌟</div>
+                <h3>Dream Big</h3>
+                <p>May all your dreams come true this year. You deserve every bit of happiness that comes your way!</p>
+            </div>
+            <div class="wish-card">
+                <div class="emoji">❤️</div>
+                <h3>Love & Joy</h3>
+                <p>May your life be filled with endless love, joy, and beautiful surprises at every turn!</p>
+            </div>
+            <div class="wish-card">
+                <div class="emoji">🎯</div>
+                <h3>Success Awaits</h3>
+                <p>Here's to a year of achievements, growth, and reaching all your goals. You've got this!</p>
+            </div>
+        </div>
+
+        <!-- Animated Cake -->
+        <div class="cake-container">
+            <div class="cake">🎂</div>
+        </div>
+
+        <!-- Cakes & Sweets -->
+        <h2 class="section-title">🍰 Cakes & Sweets 🍬</h2>
+        <div class="treats">
+            <div class="treat-card">
+                <img src="D:\Sanjeev\Purple Cake Designs Birthday.jpg" alt="Birthday Cake">
+                <div class="treat-name">🎂 Birthday Cake</div>
+            </div>
+            <div class="treat-card">
+                <img src="D:\Sanjeev\Kaju-Roll.jpg" alt="Cupcakes">
+                <div class="treat-name">♦ Delicious Cupcakes</div>
+            </div>
+            <div class="treat-card">
+                <img src="D:\Sanjeev\MotichoorLaddu4.webp" alt="Donuts">
+                <div class="treat-name">🍩 Like your cheeks</div>
+            </div>
+             <div class="treat-card">
+                <img src="variety.jpg" alt="Cupcakes">
+                <div class="treat-name">♦ Delicious Cupcakes</div>
+            </div>
+            <div class="treat-card">
+                <img src="pe.jpg" alt="Donuts">
+                <div class="treat-name">🍩 Like your cheeks</div>
+            </div>
+            <div class="treat-card">
+                <img src="D:\Sanjeev\Kitkat.jpg"alt="Chocolates">
+                <div class="treat-name">🍫 Chocolates Galore</div>
+            </div>
+        </div>
+
+        <!-- Personal Message -->
+        <div class="birthday-message">
+            <h2>💝 A Special Message For You 💝</h2>
+            <p>
+                On this special day, I want you to know how much you mean to me. 
+                Your friendship is a gift I treasure every single day. You bring so much 
+                joy and laughter into my life. Thank you for being the amazing 
+                person you are. Here's to another year of incredible memories together!
+            </p>
+            <p class="signature">With all my love ❤️</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>Made with <span>❤️</span> for the most amazing friend</p>
+        <p>🎈 Happy Birthday! 🎈</p>
+    </footer>
+</body>
+</html>
